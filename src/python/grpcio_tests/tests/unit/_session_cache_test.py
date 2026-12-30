@@ -185,7 +185,10 @@ class SSLSessionCacheTest(unittest.TestCase):
             w for w in caught if issubclass(w.category, DeprecationWarning)
         ]
         self.assertTrue(
-            any("grpc.ssl_session_cache" in str(w.message) for w in deprecation_warnings),
+            any(
+                "grpc.ssl_session_cache" in str(w.message)
+                for w in deprecation_warnings
+            ),
             f"Expected DeprecationWarning for grpc.ssl_session_cache, got {caught}",
         )
 
